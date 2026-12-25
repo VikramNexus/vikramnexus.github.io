@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="asset1.jpg">
+
 <title>VikramNexus Studio — Websites, Software &amp; Android Apps | Vikram Kumar</title>
 <meta name="description" content="VikramNexus Studio by Vikram Kumar: business websites, online stores, custom software and Kotlin Android apps for US clients. GitHub: github.com/VikramNexus. Email vikramnexus.studio@gmail.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -253,8 +253,8 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
 .check-list li{padding-left:30px;position:relative}
 .check-list li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border:2px solid var(--gold);border-radius:4px}
 .check-list small{display:block;color:var(--muted)}
-.toast{position:fixed;left:50%;transform:translate(-50%,90px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--black);color:var(--gold-bright);font-weight:700;padding:13px 24px;border-radius:999px;z-index:90;transition:transform .25s ease;border:1px solid #3a362a}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,90px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--black);color:var(--gold-bright);font-weight:700;padding:13px 24px;border-radius:999px;z-index:90;transition:transform .25s ease,opacity .25s ease,visibility .25s;border:1px solid #3a362a}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 [hidden]{display:none!important}
 
 @media(max-width:1024px){
@@ -346,11 +346,87 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
   .brand .b-name{font-size:.93rem}
   .brand img{width:40px;height:40px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+/* ===== premium motion & polish (content visible by default) ===== */
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold-bright),#f0d67c);z-index:80;transition:width .12s linear}
+header{transition:box-shadow .3s ease}
+header.scrolled{box-shadow:0 10px 32px rgba(0,0,0,.38),0 1px 0 rgba(193,154,46,.5)}
+nav.main button{position:relative;transition:color .2s ease,background .2s ease}
+nav.main button::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;background:var(--gold-bright);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.22,.8,.3,1)}
+nav.main button:hover::after{transform:scaleX(1)}
+.btn{position:relative;overflow:hidden;transition:transform .22s cubic-bezier(.22,.8,.3,1),background .2s ease,border-color .2s ease,color .2s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.18)}
+.btn:active{transform:translateY(0)}
+.btn.gold::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);transition:left .55s ease;pointer-events:none}
+.btn.gold:hover::before{left:125%}
+.btn.wa{background:#1f7a45;border-color:#1f7a45;color:#fff}
+.btn.wa:hover{background:#259653;border-color:#259653}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(193,154,46,.16),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(193,154,46,.08),transparent 55%),var(--black)}
+.offer-pill{display:block;width:fit-content;max-width:100%;line-height:1.5;border:1px solid rgba(193,154,46,.55);background:rgba(193,154,46,.10);color:var(--on-black);border-radius:999px;padding:8px 16px;font-size:.9rem;margin:0 0 22px}
+.offer-pill strong{color:var(--gold-bright)}
+.offer-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5aa75e;margin-right:9px;vertical-align:1px;animation:pulseDot 2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(90,167,94,.55)}50%{box-shadow:0 0 0 7px rgba(90,167,94,0)}}
+.avail i{animation:pulseDot 2s ease-in-out infinite}
+@keyframes heroIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes photoIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+.hero-in>div>*{animation:heroIn .8s cubic-bezier(.22,.8,.3,1) both}
+.hero-in>div>*:nth-child(2){animation-delay:.08s}.hero-in>div>*:nth-child(3){animation-delay:.16s}
+.hero-in>div>*:nth-child(4){animation-delay:.24s}.hero-in>div>*:nth-child(5){animation-delay:.32s}
+.hero-in>div>*:nth-child(6){animation-delay:.4s}
+figure.hero-photo{animation:photoIn .95s cubic-bezier(.22,.8,.3,1) .15s both}
+img.hero-photo{transition:transform .6s cubic-bezier(.22,.8,.3,1)}
+figure.hero-photo:hover img.hero-photo{transform:scale(1.015)}
+.svc{transition:background .22s ease,transform .22s ease,padding-left .22s ease}
+.svc:hover{transform:translateX(6px)}
+.project,.card,.kit-block{transition:transform .3s cubic-bezier(.22,.8,.3,1),box-shadow .3s ease,border-color .25s ease}
+.project:hover,.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(20,18,12,.14);border-color:rgba(193,154,46,.6)}
+.card.hot:hover{box-shadow:0 24px 48px rgba(0,0,0,.32)}
+.step{transition:transform .25s ease}
+.step:hover{transform:translateY(-4px)}
+.step .n{transition:transform .3s ease;display:inline-block}
+.step:hover .n{transform:scale(1.12)}
+.trust div{transition:transform .25s ease}
+.trust div:hover{transform:translateY(-3px)}
+.est-type,.est-feat{transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.est-type:hover,.est-feat:hover{transform:translateY(-2px)}
+details summary{transition:color .2s ease}
+details summary:hover{color:var(--gold)}
+.contact-rows a{transition:padding-left .22s ease}
+.contact-rows a:hover{padding-left:8px}
+.gh-top img.gh-logo{border-radius:16px;object-position:center}
+.studio-panel{background:radial-gradient(520px 300px at 80% -10%,rgba(193,154,46,.20),transparent 60%),var(--black);color:var(--on-black);border-radius:8px;border-top:3px solid var(--gold-bright);padding:38px 34px;box-shadow:16px 16px 0 var(--gold-soft)}
+.studio-logo{width:104px;height:104px;border-radius:20px;object-fit:cover;background:#000;border:1px solid #3a362a;display:block}
+.studio-name{font-family:"Newsreader",Georgia,serif;font-size:1.85rem;margin:20px 0 6px;color:var(--on-black)}
+.studio-tag{color:var(--on-black-muted);margin:0 0 26px;max-width:26em}
+.studio-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #2b2820}
+.studio-stats div{padding:18px 14px 18px 0;border-bottom:1px solid #2b2820}
+.studio-stats b{display:block;font-family:"Newsreader",Georgia,serif;font-size:1.9rem;line-height:1.1;color:var(--gold-bright);font-weight:600}
+.studio-stats span{color:var(--on-black-muted);font-size:.88rem}
+.studio-stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
+.studio-stack span{font-family:"IBM Plex Mono",monospace;font-size:.74rem;border:1px solid #454136;border-radius:999px;padding:4px 12px;color:var(--on-black-muted)}
+.mobile-cta{display:none}
+/* scroll reveal: content fully visible by default; JS only plays an entrance as elements enter */
+@keyframes revealIn{from{opacity:.25;transform:translateY(22px)}to{opacity:1;transform:none}}
+.reveal-in{animation:revealIn .75s cubic-bezier(.22,.8,.3,1) both}
+@media(max-width:920px){
+  .mobile-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(17,17,16,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(193,154,46,.45);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-cta .btn{flex:1;min-height:50px;padding:11px 10px}
+  body{padding-bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .studio-panel{box-shadow:10px 10px 0 var(--gold-soft)}
+  .offer-pill{border-radius:16px;padding:10px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .toast,.btn,.svc,.project,.card,.step,.trust div,nav.main button::after,img.hero-photo{transition:none}
+  .hero-in>div>*,figure.hero-photo,.offer-dot,.avail i{animation:none}
+  .btn:hover,.project:hover,.card:hover,.svc:hover{transform:none}
+  .reveal-in{animation:none}
+}
 </style>
 </head>
 <body>
 
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <header><div class="wrap header-in">
   <a class="brand" href="#" onclick="showTab('portfolio');window.scrollTo({top:0});return false">
     <img data-img="logo" alt="VikramNexus Studio golden VN logo" width="800" height="800" decoding="async">
@@ -375,12 +451,13 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
   <div class="hero"><div class="wrap hero-in">
     <div>
       <p class="studio">VikramNexus Studio</p>
+      <p class="offer-pill"><span class="offer-dot" aria-hidden="true"></span>Launch offer for my first US clients — websites from <strong>$99</strong> · pay after you approve the design</p>
       <h1>Websites and software, built properly — <em>by Vikram Kumar.</em></h1>
       <p class="lede">I build <strong>business websites, online stores, custom web software and Android apps</strong> for clients in the US. Full-stack with React.js and Node.js, native Android in Kotlin. You approve the design before I build, you get an update every day, and you own everything at handover. <strong>Launch pricing for my first US clients: websites from $99 — pay after you approve the design.</strong></p>
       <div class="hero-actions">
         <button class="btn gold" onclick="navTo('contact')">Start a project</button>
+        <a class="btn wa" href="https://wa.me/916201844773?text=Hi%20Vikram%2C%20I%20need%20a%20website%20for%20my%20business.%20Can%20you%20send%20me%20a%20plan%20and%20price%3F" target="_blank" rel="noopener">Chat on WhatsApp</a>
         <button class="btn ghost-dark" onclick="navTo('work')">See my work</button>
-        <a class="btn ghost-dark" href="https://github.com/VikramNexus" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
       <div class="hero-contact">
         <span>Email <a href="mailto:vikramnexus.studio@gmail.com">vikramnexus.studio@gmail.com</a></span>
@@ -531,7 +608,7 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
       </div>
       <div class="github">
         <div class="gh-top">
-          <img data-img="photo" alt="Vikram Kumar" width="1080" height="1080" loading="lazy" decoding="async">
+          <img class="gh-logo" data-img="logo" alt="VikramNexus Studio golden VN logo" width="800" height="800" loading="lazy" decoding="async">
           <div>
             <h3>Vikram Kumar</h3>
             <a class="handle" href="https://github.com/VikramNexus" target="_blank" rel="noopener">github.com/VikramNexus ↗</a>
@@ -577,7 +654,18 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
         <h2>One developer, start to finish</h2>
       </div>
       <div class="about-grid">
-        <img class="portrait" data-img="photo" alt="Portrait of Vikram Kumar" width="1080" height="1080" loading="lazy" decoding="async">
+        <div class="studio-panel" aria-label="VikramNexus Studio at a glance">
+          <img class="studio-logo" data-img="logo" alt="VikramNexus Studio golden VN logo" width="800" height="800" loading="lazy" decoding="async">
+          <p class="studio-name">VikramNexus Studio</p>
+          <p class="studio-tag">Websites · Software · Android apps — built by one developer, start to finish.</p>
+          <div class="studio-stats">
+            <div><b>$<span data-count="99">99</span></b><span>Websites from</span></div>
+            <div><b><span data-count="7">7</span> days</b><span>Typical launch</span></div>
+            <div><b><span data-count="2">2</span></b><span>Real products shipped</span></div>
+            <div><b><span data-count="100">100</span>%</b><span>You own everything</span></div>
+          </div>
+          <div class="studio-stack"><span>React.js</span><span>Node.js</span><span>Kotlin</span><span>Firebase</span><span>Python</span><span>Java</span></div>
+        </div>
         <div>
           <p>I’m <strong>Vikram Kumar</strong>, the developer behind <strong>VikramNexus Studio</strong>. When you hire the studio, you work directly with me — no account managers, no hand-offs, no “the team will get back to you.”</p>
           <p>I’m based in India and build for <strong>US small businesses and founders</strong> who need a website or app that brings in customers, at a price that makes sense. Communication is in clear, simple English, with a short written update every day while your project is in build.</p>
@@ -843,6 +931,10 @@ Worth a quick look? — Vikram · vikramnexus.studio@gmail.com · WhatsApp +91 6
 <footer><div class="wrap footer-in"><span>VikramNexus Studio — profile kit. Copy, personalize, send.</span><span><a href="mailto:vikramnexus.studio@gmail.com">vikramnexus.studio@gmail.com</a> · <a href="tel:+916201844773">+91 6201844773</a></span></div></footer>
 </main>
 
+<div class="mobile-cta" role="navigation" aria-label="Quick contact">
+  <a class="btn wa" href="https://wa.me/916201844773?text=Hi%20Vikram%2C%20I%20need%20a%20website%20for%20my%20business.%20Can%20you%20send%20me%20a%20plan%20and%20price%3F" target="_blank" rel="noopener">WhatsApp me</a>
+  <button class="btn gold" onclick="navTo('contact')">Start — from $99</button>
+</div>
 <div class="toast" id="toast" role="status">Copied</div>
 
 <script>
@@ -939,6 +1031,54 @@ function buildMsg(){
   document.getElementById(id).addEventListener('change',buildMsg);
 });
 calcEstimate(); estimateLine=''; buildMsg();
+
+/* premium motion: reveal + counters + header (all content visible without JS) */
+(function(){
+  var header=document.querySelector('header'), bar=document.getElementById('scroll-progress');
+  function onScroll(){
+    var y=window.scrollY||0;
+    if(header) header.classList.toggle('scrolled', y>8);
+    if(bar){ var h=document.documentElement.scrollHeight-window.innerHeight; bar.style.width=(h>0?Math.min(100,y/h*100):0)+'%'; }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  function animateCount(el){
+    var target=+el.getAttribute('data-count'); if(!target) return;
+    if(reduced){ el.textContent=target; return; }
+    var t0=null;
+    function tick(ts){ if(!t0)t0=ts; var k=Math.min(1,(ts-t0)/1100); el.textContent=Math.round(target*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+  }
+  var counters=document.querySelectorAll('[data-count]');
+  if(reduced || !('IntersectionObserver' in window)){ counters.forEach(function(c){c.textContent=c.getAttribute('data-count')}); }
+  else{
+    var cio=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); } }); },{threshold:.4});
+    counters.forEach(function(c){ cio.observe(c); });
+  }
+
+  if(reduced || !('IntersectionObserver' in window)) return;
+  var targets=document.querySelectorAll('.sec-head,.svc,.project,.github,.studio-panel,.step,.card,.estimator,.faq details,.contact-card,.inquiry,.trust-in>div,.kit-block');
+  var vh=window.innerHeight||800, pending=[];
+  targets.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top>vh*0.92){ pending.push(el); }
+  });
+  if(!pending.length) return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var el=e.target;
+        var sibs=Array.prototype.filter.call(el.parentNode?el.parentNode.children:[],function(n){return pending.indexOf(n)>-1});
+        el.style.animationDelay=(Math.min(Math.max(sibs.indexOf(el),0),3)*70)+'ms';
+        el.classList.add('reveal-in');
+        io.unobserve(el);
+        setTimeout(function(){ el.style.animationDelay=''; el.classList.remove('reveal-in'); },1400);
+      }
+    });
+  },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  pending.forEach(function(el){ io.observe(el); });
+})();
+
 
 </script>
 <script src="images.js"></script></body>
