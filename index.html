@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="asset1.jpg">
+<title>VikramNexus Studio — Websites, Software &amp; Android Apps | Vikram Kumar</title>
+<meta name="description" content="VikramNexus Studio by Vikram Kumar: business websites, online stores, custom software and Kotlin Android apps for US clients. GitHub: github.com/VikramNexus. Email vikramnexus.studio@gmail.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#f6f5f2; --ink:#161513; --muted:#5c5952;
+  --line:#e4e1da; --gold:#8f6d14; --gold-bright:#c19a2e; --gold-soft:#f4efe0;
+  --black:#111110; --black2:#1d1c1a; --on-black:#f3f1ea; --on-black-muted:#a9a59b;
+  --radius:6px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#131211;--surface:#1b1a18;--surface2:#222120;--ink:#efede6;--muted:#aca89d;--line:#322f2a;--gold:#cda83f;--gold-soft:#29241a}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:var(--gold);text-underline-offset:3px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:44px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
+::selection{background:var(--gold-bright);color:#17150f}
+
+/* header */
+header{background:var(--black);color:var(--on-black);position:sticky;top:0;z-index:40;border-bottom:1px solid #2b2a26;box-shadow:0 1px 0 rgba(193,154,46,.35)}
+.header-in{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--on-black);margin-right:auto}
+.brand img{width:42px;height:42px;border-radius:6px;object-fit:cover;border:1px solid #3a382f}
+.brand .b-name{font-weight:800;letter-spacing:-.01em;line-height:1.15;font-size:1.02rem}
+.brand .b-sub{font-size:.72rem;color:var(--on-black-muted);letter-spacing:.14em;text-transform:uppercase}
+nav.main{display:flex;gap:2px;flex-wrap:wrap}
+nav.main button{background:none;border:0;color:var(--on-black-muted);font-weight:600;font-size:.93rem;padding:8px 11px;border-radius:8px}
+nav.main button:hover{color:var(--on-black);background:var(--black2)}
+.kit-link{background:none;border:1px solid #3a362a;color:var(--on-black-muted);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600}
+.kit-link[aria-selected="true"]{background:var(--gold-bright);color:#17150f;border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 24px;border-radius:6px;letter-spacing:.01em;transition:background .18s ease,border-color .18s ease,color .18s ease;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.97rem}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold-bright);border-color:var(--gold-bright);color:#17150f}
+.btn.gold:hover{background:#dcb73e}
+.btn.dark{background:var(--black);border-color:var(--black);color:var(--on-black)}
+.btn.ghost-dark{background:transparent;border-color:#454136;color:var(--on-black)}
+.btn.ghost-dark:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+
+/* hero */
+.hero{background:var(--black);color:var(--on-black)}
+.hero-in{display:grid;grid-template-columns:1.12fr .88fr;gap:72px;padding:88px 24px 76px;align-items:center}
+.hero .studio{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-bright);font-weight:700;margin:0 0 22px;display:flex;align-items:center;gap:14px}
+.hero .studio::after{content:"";height:1px;width:56px;background:var(--gold-bright)}
+.hero h1{font-size:clamp(2.55rem,5.4vw,4.15rem);line-height:1.06;margin:0 0 24px;font-weight:560}
+.hero h1 em{font-style:italic;color:var(--gold-bright)}
+.hero .lede{color:var(--on-black-muted);font-size:1.1rem;line-height:1.7;max-width:33em;margin:0 0 32px}
+.hero .lede strong{color:var(--on-black)}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-contact{margin-top:34px;padding-top:22px;border-top:1px solid #2b2820;display:flex;flex-wrap:wrap;gap:8px 30px;font-size:.94rem}
+.hero-contact span{color:var(--on-black-muted)}
+.hero-contact a{color:var(--on-black);font-weight:600;text-decoration:none;word-break:break-all}
+.hero-contact a:hover{color:var(--gold-bright)}
+.hero-photo{position:relative;margin-right:14px}
+.hero-photo::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid rgba(193,154,46,.55);border-radius:4px;pointer-events:none}
+.hero-photo img.main{width:100%;aspect-ratio:4/4.5;object-fit:cover;object-position:center 28%;border-radius:4px;display:block;position:relative}
+.hero-caption{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid #2e2c27;position:relative}
+.hero-caption b{font-family:"Newsreader",Georgia,serif;font-size:1.22rem;font-weight:600}
+.hero-caption span{color:var(--on-black-muted);font-size:.9rem}
+.avail{margin-left:auto;font-size:.82rem;font-weight:700;color:#9ccb9e;white-space:nowrap}
+.avail i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5aa75e;margin-right:7px}
+.trust{border-bottom:1px solid var(--line)}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{padding:26px 28px 26px 0}
+.trust div+div{border-left:1px solid var(--line);padding-left:28px}
+.trust b{display:block;font-family:"Newsreader",Georgia,serif;font-size:1.28rem;font-weight:600;line-height:1.25;margin-bottom:5px}
+.trust span{color:var(--muted);font-size:.92rem;line-height:1.5;display:block}
+
+/* sections */
+section{padding:84px 0 10px;scroll-margin-top:76px}
+.sec-head{max-width:46em;margin-bottom:40px}
+.sec-head .label{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:14px}
+.sec-head .label::after{content:"";height:1px;width:48px;background:var(--gold-bright)}
+.sec-head h2{font-size:clamp(2rem,3.9vw,2.85rem);line-height:1.1;margin:14px 0 12px;font-weight:560}
+.sec-head p{color:var(--muted);margin:0;font-size:1.02rem}
+.rule{border:0;border-top:1px solid var(--line);margin:72px 0 0}
+
+/* services */
+.svc-list{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:64px 1fr auto;gap:20px;padding:30px 10px;border-bottom:1px solid var(--line);align-items:start;transition:background .18s ease}
+.svc:hover{background:var(--surface2)}
+.svc .no{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:.9rem;padding-top:6px}
+.svc h3{margin:0 0 6px;font-size:1.45rem}
+.svc p{margin:0;color:var(--muted);max-width:42em}
+.svc ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.svc ul li{font-size:.83rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+.svc .from{text-align:right;white-space:nowrap}
+.svc .from small{display:block;color:var(--muted);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.svc .from b{font-family:"Newsreader",serif;font-size:1.5rem;font-weight:600}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.project-visual{background:var(--black);color:var(--on-black);padding:30px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end}
+.project-visual .pv-label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.16em;color:var(--gold-bright);text-transform:uppercase}
+.project-visual .pv-title{font-family:"Newsreader",serif;font-size:1.9rem;line-height:1.15;margin:10px 0 6px}
+.project-visual .pv-sub{color:var(--on-black-muted);font-size:.93rem;margin:0}
+.project-visual.light{background:var(--gold-soft);color:var(--ink)}
+.project-visual.light .pv-label{color:var(--gold)}
+.project-visual.light .pv-sub{color:var(--muted)}
+.kb{margin-top:18px;display:grid;gap:5px}
+.kb .row{display:flex;gap:5px}
+.kb i{flex:1;background:#2a271e;border-radius:5px;font-style:normal;font-size:.62rem;text-align:center;padding:6px 0;color:#cfc9b8;font-family:"IBM Plex Mono",monospace}
+.kb .space{flex:5}
+.store-lines{margin-top:18px;display:grid;gap:0;font-size:.92rem}
+.store-lines div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.store-lines div:last-child{border-bottom:0;font-weight:700}
+.project-body{padding:26px 28px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--muted)}
+.tag.real{background:var(--black);color:var(--gold-bright);border-color:var(--black)}
+.project-body h3{margin:0;font-size:1.6rem;line-height:1.15}
+.project-body>p{margin:0;color:var(--muted)}
+.project-body ul{margin:0;padding-left:19px;color:var(--muted);display:grid;gap:5px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-family:"IBM Plex Mono",monospace;font-size:.74rem;border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:var(--muted)}
+.project-links{margin-top:auto;padding-top:8px;display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+.work-note{color:var(--muted);font-size:.94rem;margin-top:18px;max-width:52em}
+
+/* github */
+.github{background:var(--black);color:var(--on-black);border-radius:8px;padding:44px;border-top:3px solid var(--gold-bright)}
+.gh-top{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding-bottom:28px;border-bottom:1px solid #2b2820}
+.gh-top img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:center 30%;border:2px solid var(--gold-bright)}
+.gh-top h3{margin:0;font-size:1.7rem}
+.gh-top .handle{color:var(--gold-bright);font-family:"IBM Plex Mono",monospace;font-size:.92rem;text-decoration:none}
+.gh-top p{margin:6px 0 0;color:var(--on-black-muted);max-width:38em}
+.gh-top .btn{margin-left:auto}
+.gh-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding-top:28px}
+.gh-grid h4{margin:0 0 14px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-bright)}
+.gh-grid ul{margin:0;padding-left:19px;color:var(--on-black-muted);display:grid;gap:8px}
+.gh-grid ul strong{color:var(--on-black)}
+.stack-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.stack-table td{padding:9px 0;border-bottom:1px solid #2b2820;vertical-align:top}
+.stack-table td:first-child{color:var(--on-black-muted);width:38%;font-weight:600}
+.repo{margin-top:28px;background:var(--black2);border:1px solid #353126;border-radius:12px;padding:22px 24px}
+.repo .repo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.repo a.repo-name{font-family:"IBM Plex Mono",monospace;font-size:1.02rem;color:var(--gold-bright);font-weight:500;word-break:break-all}
+.repo .pub{font-size:.72rem;border:1px solid #454136;border-radius:999px;padding:2px 10px;color:var(--on-black-muted)}
+.repo p{color:var(--on-black-muted);margin:10px 0}
+.repo .repo-meta{font-size:.86rem;color:var(--on-black-muted);display:flex;gap:22px;flex-wrap:wrap}
+.repo .repo-meta b{color:var(--on-black)}
+
+/* about + process */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.about-grid img.portrait{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:center 28%;border-radius:4px;display:block;box-shadow:16px 16px 0 var(--gold-soft)}
+.about-grid p{color:var(--muted);font-size:1.02rem}
+.about-grid p strong{color:var(--ink)}
+.facts{margin-top:22px;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.facts span{color:var(--muted)}
+.facts b{text-align:right;word-break:break-all}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.step{padding:26px 22px 26px 0;border-bottom:1px solid var(--line)}
+.step .n{font-family:"Newsreader",serif;font-size:2rem;color:var(--gold);line-height:1}
+.step h3{margin:12px 0 6px;font-size:1.25rem}
+.step p{margin:0;color:var(--muted);font-size:.95rem}
+.step .when{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+/* pricing + estimator */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px;display:flex;flex-direction:column}
+.card.hot{background:var(--black);color:var(--on-black);border-color:var(--black);border-top:3px solid var(--gold-bright)}
+.card .plan-name{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.82rem;color:var(--muted)}
+.card.hot .plan-name{color:var(--gold-bright)}
+.card.hot .per,.card.hot ul{color:var(--on-black-muted)}
+.card.hot .price small{color:var(--on-black-muted)}
+.card .price{font-family:"Newsreader",serif;font-size:2.6rem;line-height:1;margin:14px 0 4px}
+.card .price small{font-size:1.1rem;color:var(--muted)}
+.card .per{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.card ul{margin:0 0 22px;padding-left:19px;color:var(--muted);display:grid;gap:7px;font-size:.96rem}
+.card .btn{margin-top:auto;width:100%}
+.price-note{color:var(--muted);font-size:.93rem;margin-top:16px}
+.estimator{margin-top:30px;background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px}
+.estimator h3{margin:0 0 6px;font-size:1.5rem}
+.estimator .sub{color:var(--muted);margin:0 0 20px;font-size:.96rem}
+.est-label{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold);display:block;margin:0 0 10px}
+.est-types{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:22px}
+.est-type{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 16px;font-weight:700;color:var(--ink)}
+.est-type small{display:block;color:var(--muted);font-weight:500;font-size:.83rem}
+.est-type[aria-pressed="true"]{border-color:var(--gold-bright);box-shadow:inset 0 0 0 1px var(--gold-bright);background:var(--gold-soft)}
+.est-feats{display:flex;flex-wrap:wrap;gap:8px}
+.est-feat{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:600;font-size:.9rem;color:var(--ink)}
+.est-feat[aria-pressed="true"]{background:var(--black);color:var(--gold-bright);border-color:var(--black)}
+.est-out{background:var(--black);color:var(--on-black);border-radius:12px;padding:26px;align-self:start}
+.est-out .est-label{color:var(--gold-bright)}
+.est-price{font-family:"Newsreader",serif;font-size:2.4rem;line-height:1.05}
+.est-time{color:var(--on-black-muted);margin:10px 0 18px;font-size:.95rem}
+.est-out .btn{width:100%}
+
+/* faq */
+.faq{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{font-weight:700;padding:18px 2px;cursor:pointer;min-height:44px}
+details p{color:var(--muted);margin:0 0 18px;max-width:46em}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.contact-card{background:var(--black);color:var(--on-black);border-radius:var(--radius);padding:36px;border-top:3px solid var(--gold-bright)}
+.contact-card img.logo{width:58px;height:58px;border-radius:13px;object-fit:cover;margin-bottom:18px}
+.contact-card h3{margin:0 0 8px;font-size:1.8rem}
+.contact-card>p{color:var(--on-black-muted);margin:0 0 24px}
+.contact-rows{display:grid;gap:0}
+.contact-rows a,.contact-rows .row{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid #2b2820;text-decoration:none;align-items:baseline}
+.contact-rows .k{color:var(--on-black-muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.contact-rows .v{color:var(--on-black);font-weight:700;text-align:right;word-break:break-all}
+.contact-rows a:hover .v{color:var(--gold-bright)}
+.contact-rows .primary .v{color:var(--gold-bright)}
+.inquiry{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:36px}
+.inquiry h3{margin:0 0 6px;font-size:1.55rem}
+.inquiry>p{color:var(--muted);margin:0 0 20px;font-size:.96rem}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.field select,.field input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.out-box{background:var(--surface2);border-radius:10px;padding:16px 18px;white-space:pre-wrap;font-size:.95rem;margin:18px 0 14px}
+.send-row{display:flex;gap:10px;flex-wrap:wrap}
+.send-row .btn{flex:1;min-width:150px}
+
+footer{background:var(--black);color:var(--on-black-muted);margin-top:72px;padding:40px 0 48px;font-size:.93rem}
+.footer-in{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer .f-brand{display:flex;gap:12px;align-items:center;color:var(--on-black);font-weight:800}
+footer .f-brand img{width:38px;height:38px;border-radius:9px;object-fit:cover}
+footer a{color:var(--on-black-muted);text-decoration:none}
+footer a:hover{color:var(--gold-bright)}
+footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
+
+/* profile kit */
+.kit-intro{background:var(--gold-soft);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:22px}
+.kit-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:16px}
+.kit-block h3{margin:0 0 4px;font-size:1.35rem}
+.kit-block .hint{color:var(--muted);font-size:.93rem;margin:0 0 14px}
+.copy-text{background:var(--surface2);border-radius:10px;padding:16px 18px;white-space:pre-wrap;font-size:.95rem;line-height:1.65}
+.copy-btn{background:var(--black);color:var(--gold-bright);border:0;font-weight:700;border-radius:9px;padding:10px 18px;margin-top:12px}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.check-list li{padding-left:30px;position:relative}
+.check-list li::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border:2px solid var(--gold);border-radius:4px}
+.check-list small{display:block;color:var(--muted)}
+.toast{position:fixed;left:50%;transform:translate(-50%,90px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--black);color:var(--gold-bright);font-weight:700;padding:13px 24px;border-radius:999px;z-index:90;transition:transform .25s ease;border:1px solid #3a362a}
+.toast.show{transform:translate(-50%,0)}
+[hidden]{display:none!important}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:920px){
+  .trust-in{grid-template-columns:1fr 1fr}
+  .trust div{padding:20px 20px 20px 0}
+  .trust div:nth-child(3){border-left:0;padding-left:0}
+  .trust div:nth-child(n+3){border-top:1px solid var(--line)}
+  nav.main{display:none}
+  .hero-in{grid-template-columns:1fr;gap:44px;padding:60px 24px 56px}
+  .hero-photo img.main{aspect-ratio:4/3.4}
+  .work-grid,.gh-grid,.about-grid,.contact-grid,.estimator{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .github{padding:28px 22px}
+  .gh-top .btn{margin-left:0}
+}
+@media(max-width:560px){
+  .svc{grid-template-columns:1fr;gap:8px}
+  .svc .from{text-align:left}
+  .svc .from small{display:inline;margin-right:8px}
+  .steps,.est-types{grid-template-columns:1fr}
+  .brand .b-sub{display:none}
+  .contact-rows a,.contact-rows .row{flex-direction:column;gap:2px}
+  .contact-rows .v{text-align:left}
+  .avail{display:none}
+  section{padding-top:56px}
+  .trust-in{grid-template-columns:1fr}
+  .trust div{border-left:0!important;padding-left:0!important}
+  .trust div+div{border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap header-in">
+  <a class="brand" href="#" onclick="showTab('portfolio');window.scrollTo({top:0});return false">
+    <img src="asset1.jpg" alt="VikramNexus Studio golden VN logo" width="44" height="44">
+    <span><span class="b-name">VikramNexus Studio</span><span class="b-sub" style="display:block">Websites · Software · Android</span></span>
+  </a>
+  <nav class="main" aria-label="Sections">
+    <button onclick="navTo('services')">Services</button>
+    <button onclick="navTo('work')">Work</button>
+    <button onclick="navTo('github')">GitHub</button>
+    <button onclick="navTo('pricing')">Pricing</button>
+    <button onclick="navTo('contact')">Contact</button>
+  </nav>
+  <button class="kit-link" id="tab-kit" aria-selected="false" onclick="toggleKit()">Profile Kit</button>
+  <button class="btn gold" style="min-height:44px;padding:9px 18px" onclick="navTo('contact')">Start a project</button>
+</div></header>
+
+<main id="panel-portfolio">
+
+  <div class="hero"><div class="wrap hero-in">
+    <div>
+      <p class="studio">VikramNexus Studio</p>
+      <h1>Websites and software, built properly — <em>by Vikram Kumar.</em></h1>
+      <p class="lede">I build <strong>business websites, online stores, custom web software and Android apps</strong> for clients in the US. Full-stack with React.js and Node.js, native Android in Kotlin. You approve the design before I build, you get an update every day, and you own everything at handover. <strong>Launch pricing for my first US clients: websites from $99 — pay after you approve the design.</strong></p>
+      <div class="hero-actions">
+        <button class="btn gold" onclick="navTo('contact')">Start a project</button>
+        <button class="btn ghost-dark" onclick="navTo('work')">See my work</button>
+        <a class="btn ghost-dark" href="https://github.com/VikramNexus" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="hero-contact">
+        <span>Email <a href="mailto:vikramnexus.studio@gmail.com">vikramnexus.studio@gmail.com</a></span>
+        <span>WhatsApp <a href="https://wa.me/916201844773" target="_blank" rel="noopener">+91 6201844773</a></span>
+        <span>Instagram <a href="https://www.instagram.com/vikramnexus.studio" target="_blank" rel="noopener">@vikramnexus.studio</a></span>
+      </div>
+    </div>
+    <figure class="hero-photo" style="margin-top:0;margin-bottom:0;margin-left:0">
+      <img class="main" src="asset2.jpg" alt="Vikram Kumar, founder and developer at VikramNexus Studio">
+      <figcaption class="hero-caption">
+        <b>Vikram Kumar</b><span>Founder &amp; developer</span>
+        <span class="avail"><i></i>Available for new projects</span>
+      </figcaption>
+    </figure>
+  </div></div>
+
+  <div class="trust"><div class="wrap trust-in">
+    <div><b>Public code</b><span>Read my work on GitHub before you hire me.</span></div>
+    <div><b>Pay after approval</b><span>You approve the design before build work starts.</span></div>
+    <div><b>Daily updates</b><span>A short written progress note every day.</span></div>
+    <div><b>You own it all</b><span>Domain, files and source code handed over at launch.</span></div>
+  </div></div>
+
+  <div class="wrap">
+    <section id="services">
+      <div class="sec-head">
+        <span class="label">01 · Services</span>
+        <h2>What I can build for you</h2>
+        <p>Four things, done carefully. Fixed price agreed before work starts — no hourly surprises. Launch pricing for my first clients, so these rates won't stay this low.</p>
+      </div>
+      <div class="svc-list">
+        <div class="svc">
+          <span class="no">01</span>
+          <div>
+            <h3>Business website</h3>
+            <p>For restaurants, dentists, salons, contractors, clinics and local services. Mobile-first and fast, built so visitors call, book, or walk in — not just browse.</p>
+            <ul><li>Click-to-call</li><li>Online booking</li><li>Google Maps &amp; hours</li><li>Reviews section</li><li>Basic SEO</li></ul>
+          </div>
+          <div class="from"><small>From</small><b>$99</b></div>
+        </div>
+        <div class="svc">
+          <span class="no">02</span>
+          <div>
+            <h3>Online store</h3>
+            <p>A real storefront with product catalog, database and secure checkout — the same foundation as my Greeb Clothing build on GitHub.</p>
+            <ul><li>Catalog &amp; cart</li><li>Payment checkout</li><li>Orders database</li><li>Works on any phone</li></ul>
+          </div>
+          <div class="from"><small>From</small><b>$499</b></div>
+        </div>
+        <div class="svc">
+          <span class="no">03</span>
+          <div>
+            <h3>Custom software &amp; web tools</h3>
+            <p>Full-stack React.js + Node.js tools that replace spreadsheets and manual work: dashboards, booking systems, lead management, automation.</p>
+            <ul><li>Dashboards</li><li>Logins &amp; roles</li><li>Databases</li><li>AI features</li></ul>
+          </div>
+          <div class="from"><small>From</small><b>$499</b></div>
+        </div>
+        <div class="svc">
+          <span class="no">04</span>
+          <div>
+            <h3>Android app in Kotlin</h3>
+            <p>Native Android apps from first version to Play Store-ready. NexKey AI, my own keyboard app, is proof I can ship a complete product end to end.</p>
+            <ul><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3 UI</li><li>Real-device testing</li></ul>
+          </div>
+          <div class="from"><small>From</small><b>$499</b></div>
+        </div>
+      </div>
+    </section>
+</div>
+
+  <div class="wrap">
+    <hr class="rule">
+    <section id="work">
+      <div class="sec-head">
+        <span class="label">02 · Selected work</span>
+        <h2>Two real products, built end to end</h2>
+        <p>No invented client logos, no stock testimonials. These are products I designed and shipped myself — the code for the store is public on GitHub.</p>
+      </div>
+      <div class="work-grid">
+        <article class="project">
+          <div class="project-visual">
+            <span class="pv-label">Android · Kotlin · AI</span>
+            <div class="pv-title">NexKey AI</div>
+            <p class="pv-sub">“Kal meeting kitne baje hai?” → “What time is the meeting tomorrow?” — translated inside the keyboard itself.</p>
+            <div class="kb" aria-hidden="true">
+              <div class="row"><i>q</i><i>w</i><i>e</i><i>r</i><i>t</i><i>y</i><i>u</i><i>i</i><i>o</i><i>p</i></div>
+              <div class="row"><i>a</i><i>s</i><i>d</i><i>f</i><i>g</i><i>h</i><i>j</i><i>k</i><i>l</i></div>
+              <div class="row"><i>123</i><i class="space">space</i><i>translate</i><i>↵</i></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="tag-row"><span class="tag real">Real build</span><span class="tag">Android app</span></div>
+            <h3>AI keyboard for Android</h3>
+            <p>Hindi and Hinglish speakers switch apps every time they need an English translation. NexKey AI puts translation inside the keyboard, so the message gets written and translated without leaving the chat.</p>
+            <ul>
+              <li>Inline AI translation, right inside the keyboard</li>
+              <li>Glide typing with Hinglish &amp; Hindi support</li>
+              <li>Emoji panel, clipboard manager and text shortcuts</li>
+              <li>Jetpack Compose host app for settings</li>
+            </ul>
+            <div class="stack"><span>Kotlin</span><span>Android IME</span><span>Jetpack Compose</span><span>AI integration</span></div>
+            <div class="project-links">
+              <a href="https://github.com/VikramNexus" target="_blank" rel="noopener">My GitHub ↗</a>
+              <a href="#contact" onclick="navTo('contact');return false">Build an app like this →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-visual light">
+            <span class="pv-label">E-commerce · Web · Payments</span>
+            <div class="pv-title">Greeb Clothing</div>
+            <p class="pv-sub">A responsive shopping website with a live database and online payment checkout.</p>
+            <div class="store-lines" aria-hidden="true">
+              <div><span>Product catalog</span><span>Firebase</span></div>
+              <div><span>Orders</span><span>Database</span></div>
+              <div><span>Checkout</span><span>Razorpay</span></div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="tag-row"><span class="tag real">Real build</span><span class="tag">Public on GitHub</span></div>
+            <h3>Online shopping website</h3>
+            <p>A complete storefront: customers browse the collection on any device, place orders stored in a Firebase database, and pay online through Razorpay. Front end, database and payments, working together.</p>
+            <ul>
+              <li>Responsive storefront for phones and desktops</li>
+              <li>Firebase database for products and orders</li>
+              <li>Razorpay payment integration for real checkout</li>
+              <li>Source code public — read it before you hire me</li>
+            </ul>
+            <div class="stack"><span>JavaScript</span><span>Firebase</span><span>Razorpay</span><span>Responsive design</span></div>
+            <div class="project-links">
+              <a href="https://github.com/VikramNexus/GreebClothingwebsite" target="_blank" rel="noopener">View the code ↗</a>
+              <a href="#contact" onclick="navTo('contact');return false">Build a store like this →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="work-note">Your project would be the next one here — with your brand, your content and your customers. If you want to see how I’d approach a booking site, a dashboard or a restaurant ordering system, ask me and I’ll walk you through the plan before you pay anything.</p>
+    </section>
+
+    <hr class="rule">
+    <section id="github">
+      <div class="sec-head">
+        <span class="label">03 · GitHub</span>
+        <h2>The code behind the claims</h2>
+        <p>Everything on this page traces back to my public GitHub profile. Read the code, check the stack, then decide.</p>
+      </div>
+      <div class="github">
+        <div class="gh-top">
+          <img src="asset2.jpg" alt="Vikram Kumar">
+          <div>
+            <h3>Vikram Kumar</h3>
+            <a class="handle" href="https://github.com/VikramNexus" target="_blank" rel="noopener">github.com/VikramNexus ↗</a>
+            <p>Full-stack developer. Core expertise in React.js &amp; Node.js, alongside systems and application programming in C, C++, Java and Python — plus Kotlin for Android.</p>
+          </div>
+          <a class="btn gold" href="https://github.com/VikramNexus" target="_blank" rel="noopener">Open GitHub profile</a>
+        </div>
+        <div class="gh-grid">
+          <div>
+            <h4>From my profile</h4>
+            <ul>
+              <li><strong>Current focus:</strong> building high-performance web applications and solving complex algorithmic challenges.</li>
+              <li><strong>Learning:</strong> backend architecture, optimization and system design patterns.</li>
+              <li><strong>Ask me about:</strong> data structures, OOP, JavaScript/TypeScript and Python scripting.</li>
+              <li><strong>Also shipped:</strong> NexKey AI, a Kotlin Android keyboard with inline AI translation.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Languages &amp; technologies</h4>
+            <table class="stack-table">
+              <tr><td>Web</td><td>React.js · Node.js · JavaScript · TypeScript</td></tr>
+              <tr><td>Android</td><td>Kotlin · Jetpack Compose</td></tr>
+              <tr><td>Languages</td><td>Python · Java · C · C++</td></tr>
+              <tr><td>Backend &amp; data</td><td>Firebase · payment integration (Razorpay)</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="repo">
+          <div class="repo-head">
+            <a class="repo-name" href="https://github.com/VikramNexus/GreebClothingwebsite" target="_blank" rel="noopener">VikramNexus / GreebClothingwebsite</a>
+            <span class="pub">Public repository</span>
+          </div>
+          <p>My shopping website — everything workable, fully responsive, with a Google Firebase database and Razorpay payment integration.</p>
+          <div class="repo-meta"><span><b>JavaScript</b></span><span>E-commerce</span><span>Firebase</span><span>Razorpay</span><a href="https://github.com/VikramNexus/GreebClothingwebsite" target="_blank" rel="noopener">Browse the code ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+    <section id="about">
+      <div class="sec-head">
+        <span class="label">04 · About</span>
+        <h2>One developer, start to finish</h2>
+      </div>
+      <div class="about-grid">
+        <img class="portrait" src="asset2.jpg" alt="Portrait of Vikram Kumar">
+        <div>
+          <p>I’m <strong>Vikram Kumar</strong>, the developer behind <strong>VikramNexus Studio</strong>. When you hire the studio, you work directly with me — no account managers, no hand-offs, no “the team will get back to you.”</p>
+          <p>I’m based in India and build for <strong>US small businesses and founders</strong> who need a website or app that brings in customers, at a price that makes sense. Communication is in clear, simple English, with a short written update every day while your project is in build.</p>
+          <p>My proof is on GitHub: a public e-commerce build with database and payments, and a complete Android keyboard app with AI translation that I designed and shipped end to end.</p>
+          <div class="facts">
+            <div><span>Studio</span><b>VikramNexus Studio</b></div>
+            <div><span>GitHub</span><b><a href="https://github.com/VikramNexus" target="_blank" rel="noopener">github.com/VikramNexus</a></b></div>
+            <div><span>Instagram</span><b><a href="https://www.instagram.com/vikramnexus.studio" target="_blank" rel="noopener">@vikramnexus.studio</a></b></div>
+            <div><span>Working with</span><b>US clients, remotely</b></div>
+            <div><span>Typical website launch</span><b>5–7 days</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+    <section>
+      <div class="sec-head">
+        <span class="label">05 · Process</span>
+        <h2>How working with me goes</h2>
+        <p>No confusion and no disappearing. You always know what’s happening and what it costs.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><span class="when">Day 0 · Free</span><h3>Free plan</h3><p>Tell me your goal. I reply with a clear plan, a fixed price and a timeline — before you pay anything.</p></div>
+        <div class="step"><div class="n">2</div><span class="when">Design</span><h3>You approve the design</h3><p>You see the design first and approve it before I build, so there are no surprises later.</p></div>
+        <div class="step"><div class="n">3</div><span class="when">Build</span><h3>Daily updates</h3><p>I build it and send a short progress update every single day until launch.</p></div>
+        <div class="step"><div class="n">4</div><span class="when">Launch</span><h3>Handover &amp; support</h3><p>We launch together, you own 100% of everything, and I stay available for fixes and improvements.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <hr class="rule">
+    <section id="pricing">
+      <div class="sec-head">
+        <span class="label">06 · Pricing</span>
+        <h2>Simple starting packages</h2>
+        <p><strong>Launch pricing — first clients:</strong> I'm building my US client base, so websites start at <strong>$99</strong> right now. Fixed prices, agreed before we start, and you pay after you approve the design. Your final quote depends on exactly what you need — the estimator below gives you a ballpark instantly.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="plan-name">Launch Website</span>
+          <div class="price">$99<small>+</small></div>
+          <div class="per">One-time · typically 5–7 days</div>
+          <ul><li>Up to 5 pages, mobile-first</li><li>Click-to-call + contact form</li><li>Maps, hours &amp; reviews section</li><li>Basic SEO setup</li><li>2 revision rounds</li></ul>
+          <button class="btn" onclick="pickPackage('Launch Website ($99+)')">Choose Launch</button>
+        </article>
+        <article class="card hot">
+          <span class="plan-name">Business Website · Most popular</span>
+          <div class="price">$249<small>+</small></div>
+          <div class="per">One-time · typically 1–2 weeks</div>
+          <ul><li>Everything in Launch</li><li>Online booking or quote system</li><li>Photo gallery &amp; service pages</li><li>Copy help for your pages</li><li>3 revision rounds</li></ul>
+          <button class="btn gold" onclick="pickPackage('Business Website ($249+)')">Choose Business</button>
+        </article>
+        <article class="card">
+          <span class="plan-name">Software / Android App</span>
+          <div class="price">$499<small>+</small></div>
+          <div class="per">Fixed quote after a free plan</div>
+          <ul><li>Custom web tool or Android app</li><li>Design + build + testing</li><li>AI / automation features</li><li>Full source code handover</li><li>Launch support included</li></ul>
+          <button class="btn" onclick="pickPackage('Software / Android App ($499+)')">Choose Custom</button>
+        </article>
+      </div>
+      <p class="price-note">You approve the design before build work starts and pay after approval — no payment until you've seen and approved the design. You own the domain, files and source code 100% at launch. Payments can run through Upwork escrow if you prefer that protection.</p>
+
+      <div class="estimator">
+        <div>
+          <h3>Instant estimate</h3>
+          <p class="sub">Pick what you need. No email required — the final fixed quote is free after a short chat.</p>
+          <span class="est-label">1 · Project type</span>
+          <div class="est-types">
+            <button class="est-type" aria-pressed="false" data-base="99" data-days="3–5 days" data-name="Landing page" onclick="pickType(this)">Landing page<small>One page that converts</small></button>
+            <button class="est-type" aria-pressed="true" data-base="99" data-days="5–7 days" data-name="Business website" onclick="pickType(this)">Business website<small>Up to 5–8 pages</small></button>
+            <button class="est-type" aria-pressed="false" data-base="499" data-days="1–2 weeks" data-name="Online store" onclick="pickType(this)">Online store<small>Catalog + checkout</small></button>
+            <button class="est-type" aria-pressed="false" data-base="499" data-days="2–4 weeks" data-name="Custom software / Android app" onclick="pickType(this)">Software / Android app<small>Custom build</small></button>
+          </div>
+          <span class="est-label">2 · Add features</span>
+          <div class="est-feats">
+            <button class="est-feat" aria-pressed="false" data-cost="50" data-name="online booking" onclick="toggleFeat(this)">Online booking +$50</button>
+            <button class="est-feat" aria-pressed="false" data-cost="75" data-name="payment integration" onclick="toggleFeat(this)">Payments +$75</button>
+            <button class="est-feat" aria-pressed="false" data-cost="150" data-name="dashboard and logins" onclick="toggleFeat(this)">Dashboard &amp; logins +$150</button>
+            <button class="est-feat" aria-pressed="false" data-cost="100" data-name="AI features" onclick="toggleFeat(this)">AI features +$100</button>
+            <button class="est-feat" aria-pressed="false" data-cost="50" data-name="copywriting help" onclick="toggleFeat(this)">Copywriting help +$50</button>
+            <button class="est-feat" aria-pressed="false" data-cost="50" data-name="extra pages" onclick="toggleFeat(this)">Extra pages +$50</button>
+          </div>
+        </div>
+        <div class="est-out">
+          <span class="est-label">Your estimate</span>
+          <div class="est-price" id="est-price">$99 – $120</div>
+          <div class="est-time" id="est-time">Typical timeline: 5–7 days</div>
+          <button class="btn gold" onclick="useEstimate()">Use this estimate →</button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+    <section id="faq">
+      <div class="sec-head"><span class="label">07 · FAQ</span><h2>Questions clients ask</h2></div>
+      <div class="faq">
+        <details><summary>You’re in India — how will we communicate?</summary><p>In clear, simple English over email, WhatsApp, or video call. I send a written progress update every day, and I overlap with US working hours for calls when needed. Email me at <a href="mailto:vikramnexus.studio@gmail.com">vikramnexus.studio@gmail.com</a> or message <a href="https://wa.me/916201844773" target="_blank" rel="noopener">+91 6201844773</a> on WhatsApp.</p></details>
+        <details><summary>How do payments work?</summary><p>Fixed price agreed before we start. If you prefer, payment can run through Upwork’s escrow system — you fund the milestone, I do the work, you review it, then release payment. Your money stays protected until you approve.</p></details>
+        <details><summary>What if I don’t like the design?</summary><p>You approve the design before I build anything, and every package includes revision rounds. We adjust until it feels right for your business.</p></details>
+        <details><summary>Do I own my website / app?</summary><p>Yes — 100%. Domain, files and source code are handed over to you at launch.</p></details>
+        <details><summary>Can you redesign my existing website?</summary><p>Yes. Send me your current site and I’ll tell you honestly what I’d change, what it costs, and how long it takes — free.</p></details>
+        <details><summary>Where can I see your code?</summary><p>On GitHub: <a href="https://github.com/VikramNexus" target="_blank" rel="noopener">github.com/VikramNexus</a>. The Greeb Clothing store — Firebase database, Razorpay payments, responsive design — is a public repository you can read before hiring me.</p></details>
+      </div>
+    </section>
+
+    <hr class="rule">
+    <section id="contact">
+      <div class="sec-head">
+        <span class="label">08 · Contact</span>
+        <h2>Start a project</h2>
+        <p>Reach me directly — company email is fastest. Or fill in three quick answers and send the ready-made message by email or WhatsApp.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <img class="logo" src="asset1.jpg" alt="VikramNexus Studio logo">
+          <h3>VikramNexus Studio</h3>
+          <p>Vikram Kumar — websites, software &amp; Android apps for US businesses.</p>
+          <div class="contact-rows">
+            <a class="primary" href="mailto:vikramnexus.studio@gmail.com"><span class="k">Company email</span><span class="v">vikramnexus.studio@gmail.com</span></a>
+            <a href="mailto:vy3052907@gmail.com"><span class="k">Personal email</span><span class="v">vy3052907@gmail.com</span></a>
+            <a href="https://wa.me/916201844773" target="_blank" rel="noopener"><span class="k">Call / WhatsApp</span><span class="v">+91 6201844773</span></a>
+            <a href="tel:+916201844773"><span class="k">Phone</span><span class="v">+91 6201844773</span></a>
+            <a href="https://www.instagram.com/vikramnexus.studio" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@vikramnexus.studio</span></a>
+            <a href="https://github.com/VikramNexus" target="_blank" rel="noopener"><span class="k">GitHub</span><span class="v">github.com/VikramNexus</span></a>
+          </div>
+        </div>
+
+        <div class="inquiry">
+          <h3>Tell me about your project</h3>
+          <p>Answer three things — I’ll write your first message for you.</p>
+          <div class="field"><label for="q-type">What do you need?</label>
+            <select id="q-type"><option>A website for my business</option><option>A redesign of my current website</option><option>An online store</option><option>Custom software / a web tool</option><option>An Android app</option><option>Something else</option></select></div>
+          <div class="field"><label for="q-biz">Your business / idea</label>
+            <input id="q-biz" type="text" placeholder="e.g. Dental clinic in Austin, Texas"></div>
+          <div class="field"><label for="q-budget">Budget range</label>
+            <select id="q-budget"><option>$99 – $250</option><option>$250 – $500</option><option>$500+</option><option>Not sure yet — need advice</option></select></div>
+          <div class="field"><label for="q-time">When do you need it?</label>
+            <select id="q-time"><option>As soon as possible</option><option>Within 2–4 weeks</option><option>No rush — quality first</option></select></div>
+          <div class="out-box" id="q-out" aria-live="polite"></div>
+          <div class="send-row">
+            <a class="btn gold" id="send-email" href="mailto:vikramnexus.studio@gmail.com">Send by email</a>
+            <a class="btn dark" id="send-whatsapp" href="https://wa.me/916201844773" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <button class="btn" onclick="copyText(document.getElementById('q-out').textContent)">Copy message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer><div class="wrap footer-in">
+    <div>
+      <div class="f-brand"><img src="asset1.jpg" alt="">VikramNexus Studio</div>
+      <p style="margin:12px 0 0">Vikram Kumar · Websites, software &amp; Android apps<br>
+      <a href="mailto:vikramnexus.studio@gmail.com">vikramnexus.studio@gmail.com</a> · <a href="mailto:vy3052907@gmail.com">vy3052907@gmail.com</a><br>
+      <a href="tel:+916201844773">+91 6201844773</a></p>
+    </div>
+    <div class="f-links">
+      <a href="https://github.com/VikramNexus" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/VikramNexus/GreebClothingwebsite" target="_blank" rel="noopener">GreebClothingwebsite</a>
+      <a href="https://www.instagram.com/vikramnexus.studio" target="_blank" rel="noopener">Instagram @vikramnexus.studio</a>
+      <a href="https://wa.me/916201844773" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div></footer>
+</main>
+
+<!-- ============ PROFILE KIT (for Vikram) ============ -->
+<main id="panel-kit" hidden>
+<div class="wrap">
+  <section>
+    <div class="sec-head"><span class="label">For Vikram</span><h2>Your profile kit</h2><p>Copy-paste material for Upwork and client outreach — updated with your real GitHub, both emails, phone and studio brand. No fake experience, no fake reviews.</p></div>
+    <div class="kit-intro"><strong>VikramNexus Studio</strong> · Instagram <a href="https://www.instagram.com/vikramnexus.studio" target="_blank" rel="noopener">@vikramnexus.studio</a> · Company email <a href="mailto:vikramnexus.studio@gmail.com">vikramnexus.studio@gmail.com</a> · Personal email <a href="mailto:vy3052907@gmail.com">vy3052907@gmail.com</a> · Call/WhatsApp <a href="https://wa.me/916201844773" target="_blank" rel="noopener">+91 6201844773</a> · GitHub <a href="https://github.com/VikramNexus" target="_blank" rel="noopener">github.com/VikramNexus</a></div>
+
+    <div class="kit-block">
+      <h3>1 · Profile title</h3><p class="hint">Use the first one — it says exactly what US clients search for.</p>
+      <div class="copy-text" id="kit-title">Full-Stack Developer (React.js, Node.js) | Websites &amp; Software for US Businesses</div>
+      <button class="copy-btn" onclick="copyText(document.getElementById('kit-title').textContent)">Copy title</button>
+    </div>
+
+    <div class="kit-block">
+      <h3>2 · Profile overview</h3><p class="hint">Paste as your Upwork overview. Real stack, real projects, real contact details.</p>
+      <div class="copy-text" id="overview">Hi, I'm Vikram Kumar, founder of VikramNexus Studio — a full-stack developer building websites and software for US small businesses and founders who want more customers, not more headaches.
+
+My stack: React.js, Node.js, JavaScript, TypeScript, Python, Java, C/C++, and Kotlin for Android. Code samples: github.com/VikramNexus
+
+What I can build for you:
+• Business websites (restaurants, dentists, salons, contractors, clinics) — mobile-first, fast, with click-to-call, booking, maps, and reviews
+• Online stores with product catalogs, databases, and payment checkout
+• Custom software &amp; web tools — dashboards, booking systems, and automation that replace spreadsheets
+• Android apps in Kotlin with Jetpack Compose, including AI features
+
+Recent builds:
+• Greeb Clothing — a responsive online shopping website with a Firebase database and Razorpay payment integration (public on GitHub: github.com/VikramNexus/GreebClothingwebsite)
+• NexKey AI — a full Android keyboard app with inline AI translation, glide typing, and Hinglish/Hindi support, designed and built by me end to end
+
+How I work:
+1. Free plan first — clear price and timeline before you pay anything
+2. You approve the design before I build
+3. A short progress update every day until launch
+4. Full handover — you own 100% of your website/app and source code
+
+Contact: vikramnexus.studio@gmail.com · WhatsApp +91 6201844773 · Instagram @vikramnexus.studio
+
+Send me a message with your goal, and I'll reply with an honest plan, price, and timeline.</div>
+      <button class="copy-btn" onclick="copyText(document.getElementById('overview').textContent)">Copy overview</button>
+    </div>
+
+    <div class="kit-block">
+      <h3>3 · Skills to add</h3><p class="hint">Upwork skill tags — keep only the ones you truly know.</p>
+      <div class="copy-text" id="skills">React.js, Node.js, JavaScript, TypeScript, Python, Java, C++, Kotlin, Android App Development, Jetpack Compose, Web Development, E-commerce Website, Firebase, Payment Integration, Landing Page, Responsive Design</div>
+      <button class="copy-btn" onclick="copyText(document.getElementById('skills').textContent)">Copy skills</button>
+    </div>
+
+    <div class="kit-block">
+      <h3>4 · Portfolio items</h3><p class="hint">Add both under Upwork → Portfolio, with real screenshots.</p>
+      <div class="copy-text" id="kit-nexkey">Title: NexKey AI — Android Keyboard with Inline AI Translation
+
+Description: I designed and built NexKey AI, a full Android keyboard (IME) in Kotlin with a Jetpack Compose host app. Features: inline AI translation inside the keyboard, glide typing, Hinglish/Hindi support, emoji panel, clipboard manager, and text shortcuts.</div>
+      <button class="copy-btn" onclick="copyText(document.getElementById('kit-nexkey').textContent)">Copy NexKey item</button>
+      <div class="copy-text" id="kit-greeb" style="margin-top:16px">Title: Greeb Clothing — Responsive E-Commerce Shopping Website
+
+Description: I built Greeb Clothing, a responsive online shopping website with a Firebase database for products/orders and Razorpay payment integration for online checkout. Code: github.com/VikramNexus/GreebClothingwebsite</div>
+      <button class="copy-btn" onclick="copyText(document.getElementById('kit-greeb').textContent)">Copy Greeb item</button>
+    </div>
+
+    <div class="kit-block">
+      <h3>5 · Rate, packages &amp; checklist</h3>
+      <ul class="check-list">
+        <li><strong>Hourly rate: start at $18/hr</strong><small>After 2–3 good reviews, move to $25/hr, then $35/hr+.</small></li>
+        <li><strong>Fixed-price websites: $99 / $249 launch packages</strong><small>Launch pricing for first clients — same as the portfolio, pay after design approval. Never work free — a small paid first project beats a free one.</small></li>
+        <li>Profile photo: professional headshot; studio logo: golden VN</li>
+        <li>Link GitHub github.com/VikramNexus and Instagram @vikramnexus.studio</li>
+        <li>Company email vikramnexus.studio@gmail.com on the studio profiles; personal vy3052907@gmail.com as backup</li>
+        <li>Complete ID verification yourself when Upwork asks<small>Government ID + selfie. Never share ID or OTP with anyone.</small></li>
+        <li>Add payment method (bank / Payoneer) early so the first payment isn't delayed</li>
+      </ul>
+    </div>
+
+    <div class="kit-block">
+      <h3>6 · Proposal template — website job</h3><p class="hint">Personalize the first line for every job. Short wins.</p>
+      <div class="copy-text" id="tpl-a">Hi [Name], I saw you need a website for your [business type] in [city]. I build fast, mobile-first websites for US local businesses — with click-to-call, online booking, Google Maps, and reviews front and center, so visitors turn into calls.
+
+My plan for you: [1 line]. Fixed price: $[99/249] (launch pricing for my first clients). Timeline: [5–7 days]. You approve the design before I build, and I send a progress update every day.
+
+Proof I can ship: Greeb Clothing, an online shopping website with Firebase and payment checkout (public code: github.com/VikramNexus), and NexKey AI, an Android keyboard app in Kotlin.
+
+Want me to send a free plan for your site? — Vikram, VikramNexus Studio</div>
+      <button class="copy-btn" onclick="copyText(document.getElementById('tpl-a').textContent)">Copy template</button>
+    </div>
+
+    <div class="kit-block">
+      <h3>7 · Direct outreach — US local business</h3><p class="hint">For businesses with no website or an outdated one. Best with a free demo homepage screenshot.</p>
+      <div class="copy-text" id="tpl-c">Hi [Name], I'm Vikram from VikramNexus Studio. I noticed [Business Name] doesn't have a website yet / your website isn't mobile-friendly — which means customers searching on their phones may be calling your competitors instead.
+
+I made a free demo homepage for [Business Name] so you can see what's possible: [demo link/screenshot]. If you like it, I can finish the full site — booking, maps, reviews, click-to-call — for a fixed $[99] launch price, live in about a week. No payment until you approve the design.
+
+Worth a quick look? — Vikram · vikramnexus.studio@gmail.com · WhatsApp +91 6201844773</div>
+      <button class="copy-btn" onclick="copyText(document.getElementById('tpl-c').textContent)">Copy template</button>
+    </div>
+  </section>
+</div>
+<footer><div class="wrap footer-in"><span>VikramNexus Studio — profile kit. Copy, personalize, send.</span><span><a href="mailto:vikramnexus.studio@gmail.com">vikramnexus.studio@gmail.com</a> · <a href="tel:+916201844773">+91 6201844773</a></span></div></footer>
+</main>
+
+<div class="toast" id="toast" role="status">Copied</div>
+
+<script>
+var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function showTab(name){
+  document.getElementById('panel-portfolio').hidden = name!=='portfolio';
+  document.getElementById('panel-kit').hidden = name!=='kit';
+  document.getElementById('tab-kit').setAttribute('aria-selected', name==='kit');
+}
+function toggleKit(){
+  var kitHidden = document.getElementById('panel-kit').hidden;
+  showTab(kitHidden ? 'kit' : 'portfolio');
+  window.scrollTo(0,0);
+}
+function navTo(id){
+  showTab('portfolio');
+  var el=document.getElementById(id);
+  if(el) setTimeout(function(){ el.scrollIntoView({behavior: reduced?'auto':'smooth', block:'start'}); },30);
+}
+function copyText(t){
+  function done(){ var el=document.getElementById('toast'); el.classList.add('show'); setTimeout(function(){el.classList.remove('show')},1800); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){fallback()}); } else fallback();
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(e){} ta.remove(); done(); }
+}
+
+/* estimator */
+var estType={base:99,days:'5–7 days',name:'Business website'}, estimateLine='';
+function pickType(btn){
+  document.querySelectorAll('.est-type').forEach(function(b){ b.setAttribute('aria-pressed', b===btn); });
+  estType={base:+btn.getAttribute('data-base'), days:btn.getAttribute('data-days'), name:btn.getAttribute('data-name')};
+  calcEstimate();
+}
+function toggleFeat(btn){
+  btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed')!=='true');
+  calcEstimate();
+}
+function money(n){ return '$'+n.toLocaleString('en-US'); }
+function calcEstimate(){
+  var total=estType.base, feats=[];
+  document.querySelectorAll('.est-feat[aria-pressed="true"]').forEach(function(b){
+    total+=+b.getAttribute('data-cost'); feats.push(b.getAttribute('data-name'));
+  });
+  var low=total, high=Math.round(total*1.25/10)*10;
+  document.getElementById('est-price').textContent=money(low)+' – '+money(high);
+  document.getElementById('est-time').textContent='Typical timeline: '+estType.days+(feats.length?' · includes '+feats.join(', '):'');
+  estimateLine='Estimator: '+estType.name+(feats.length?' + '+feats.join(', '):'')+' → '+money(low)+'–'+money(high)+', '+estType.days+'.';
+}
+function useEstimate(){
+  calcEstimate();
+  var map={'Landing page':'A website for my business','Business website':'A website for my business','Online store':'An online store','Custom software / Android app':'Custom software / a web tool'};
+  document.getElementById('q-type').value=map[estType.name]||'A website for my business';
+  buildMsg(); navTo('contact');
+}
+function pickPackage(name){
+  estimateLine='Package: '+name+'.';
+  document.getElementById('q-type').value = name.indexOf('Software')>-1 ? 'Custom software / a web tool' : 'A website for my business';
+  buildMsg(); navTo('contact');
+}
+
+/* inquiry builder: message + mailto + WhatsApp */
+function buildMsg(){
+  var type=document.getElementById('q-type').value;
+  var biz=document.getElementById('q-biz').value.trim();
+  var budget=document.getElementById('q-budget').value;
+  var time=document.getElementById('q-time').value;
+  var msg='Hi Vikram, I need '+type.toLowerCase()+'.';
+  if(biz) msg+='\nMy business/idea: '+biz+'.';
+  if(estimateLine) msg+='\n'+estimateLine;
+  msg+='\nBudget: '+budget+'. Timeline: '+time.toLowerCase()+'.';
+  msg+='\nCould you send me a plan, price, and timeline? Thanks!';
+  document.getElementById('q-out').textContent=msg;
+  document.getElementById('send-email').href =
+    'mailto:vikramnexus.studio@gmail.com?subject='+encodeURIComponent('New project enquiry — VikramNexus Studio')+'&body='+encodeURIComponent(msg);
+  document.getElementById('send-whatsapp').href =
+    'https://wa.me/916201844773?text='+encodeURIComponent(msg);
+}
+['q-type','q-biz','q-budget','q-time'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',buildMsg);
+  document.getElementById(id).addEventListener('change',buildMsg);
+});
+calcEstimate(); estimateLine=''; buildMsg();
+
+/* quiet scroll reveal */
+if(!reduced && 'IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.sec-head,.svc,.project,.github,.card,.step,.contact-grid,.about-grid').forEach(function(el){
+    el.classList.add('reveal'); io.observe(el);
+  });
+}
+</script>
+</body>
+</html>
