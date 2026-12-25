@@ -353,7 +353,7 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
 
 <header><div class="wrap header-in">
   <a class="brand" href="#" onclick="showTab('portfolio');window.scrollTo({top:0});return false">
-    <img src="asset1.jpg" alt="VikramNexus Studio golden VN logo" width="800" height="800" decoding="async">
+    <img data-img="logo" alt="VikramNexus Studio golden VN logo" width="800" height="800" decoding="async">
     <span><span class="b-name">VikramNexus Studio</span><span class="b-sub">Websites · Software · Android</span></span>
   </a>
   <nav class="main" id="main-nav" aria-label="Sections">
@@ -389,7 +389,7 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
       </div>
     </div>
     <figure class="hero-photo">
-      <img class="hero-photo" src="asset2.jpg" alt="Vikram Kumar, founder and developer at VikramNexus Studio" width="1080" height="1080" fetchpriority="high" decoding="async">
+      <img class="hero-photo" data-img="photo" alt="Vikram Kumar, founder and developer at VikramNexus Studio" width="1080" height="1080" fetchpriority="high" decoding="async">
       <figcaption class="hero-caption">
         <b>Vikram Kumar</b><span>Founder &amp; developer</span>
         <span class="avail"><i></i>Available for new projects</span>
@@ -531,7 +531,7 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
       </div>
       <div class="github">
         <div class="gh-top">
-          <img src="asset2.jpg" alt="Vikram Kumar" width="1080" height="1080" loading="lazy" decoding="async">
+          <img data-img="photo" alt="Vikram Kumar" width="1080" height="1080" loading="lazy" decoding="async">
           <div>
             <h3>Vikram Kumar</h3>
             <a class="handle" href="https://github.com/VikramNexus" target="_blank" rel="noopener">github.com/VikramNexus ↗</a>
@@ -577,7 +577,7 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
         <h2>One developer, start to finish</h2>
       </div>
       <div class="about-grid">
-        <img class="portrait" src="asset2.jpg" alt="Portrait of Vikram Kumar" width="1080" height="1080" loading="lazy" decoding="async">
+        <img class="portrait" data-img="photo" alt="Portrait of Vikram Kumar" width="1080" height="1080" loading="lazy" decoding="async">
         <div>
           <p>I’m <strong>Vikram Kumar</strong>, the developer behind <strong>VikramNexus Studio</strong>. When you hire the studio, you work directly with me — no account managers, no hand-offs, no “the team will get back to you.”</p>
           <p>I’m based in India and build for <strong>US small businesses and founders</strong> who need a website or app that brings in customers, at a price that makes sense. Communication is in clear, simple English, with a short written update every day while your project is in build.</p>
@@ -694,7 +694,7 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
       </div>
       <div class="contact-grid">
         <div class="contact-card">
-          <img class="logo" src="asset1.jpg" alt="VikramNexus Studio logo" width="800" height="800" loading="lazy" decoding="async">
+          <img class="logo" data-img="logo" alt="VikramNexus Studio logo" width="800" height="800" loading="lazy" decoding="async">
           <h3>VikramNexus Studio</h3>
           <p>Vikram Kumar — websites, software &amp; Android apps for US businesses.</p>
           <div class="contact-rows">
@@ -731,7 +731,7 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
 
   <footer><div class="wrap footer-in">
     <div>
-      <div class="f-brand"><img src="asset1.jpg" alt="" width="800" height="800" loading="lazy" decoding="async">VikramNexus Studio</div>
+      <div class="f-brand"><img data-img="logo" alt="" width="800" height="800" loading="lazy" decoding="async">VikramNexus Studio</div>
       <p style="margin:12px 0 0">Vikram Kumar · Websites, software &amp; Android apps<br>
       <a href="mailto:vikramnexus.studio@gmail.com">vikramnexus.studio@gmail.com</a> · <a href="mailto:vy3052907@gmail.com">vy3052907@gmail.com</a><br>
       <a href="tel:+916201844773">+91 6201844773</a></p>
@@ -941,5 +941,5 @@ function buildMsg(){
 calcEstimate(); estimateLine=''; buildMsg();
 
 </script>
-</body>
+<script src="images.js"></script></body>
 </html>
