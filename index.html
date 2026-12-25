@@ -70,8 +70,8 @@ nav.main .nav-mobile-only{display:none}
 .hero-contact span{color:var(--on-black-muted)}
 .hero-contact a{color:var(--on-black);font-weight:600;text-decoration:none;word-break:break-all}
 .hero-contact a:hover{color:var(--gold-bright)}
-.hero-photo{position:relative;margin:0 14px 0 0;width:100%}
-.hero-photo img.hero-photo{width:100%;height:auto;aspect-ratio:4/4.5;object-fit:cover;object-position:center 28%;border-radius:4px;display:block;position:relative;background:#1d1c1a;outline:1px solid rgba(193,154,46,.55);outline-offset:12px}
+figure.hero-photo{position:relative;margin:0 14px 0 0;width:100%}
+img.hero-photo{width:100%;height:auto;aspect-ratio:4/4.5;object-fit:cover;object-position:center 28%;border-radius:4px;display:block;position:relative;background:#1d1c1a;outline:1px solid rgba(193,154,46,.55);outline-offset:12px}
 .hero-caption{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:16px;border-top:1px solid #2e2c27;position:relative}
 .hero-caption b{font-family:"Newsreader",Georgia,serif;font-size:1.22rem;font-weight:600}
 .hero-caption span{color:var(--on-black-muted);font-size:.9rem}
@@ -277,9 +277,9 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
   .trust div{padding:20px 20px 20px 0}
   .trust div:nth-child(3){border-left:0;padding-left:0}
   .trust div:nth-child(n+3){border-top:1px solid var(--line)}
-  .hero-in{grid-template-columns:1fr;gap:42px;padding-top:54px;padding-bottom:52px}
-  .hero-photo{max-width:560px}
-  .hero-photo img.main{aspect-ratio:4/3.4}
+  .hero-in{display:flex;flex-direction:column;gap:36px;padding-top:34px;padding-bottom:52px}
+  figure.hero-photo{order:-1;max-width:560px;width:100%}
+  img.hero-photo{aspect-ratio:4/3}
   .work-grid,.gh-grid,.about-grid,.contact-grid,.estimator{grid-template-columns:1fr}
   .about-grid img.portrait{max-width:560px}
   .cards{grid-template-columns:1fr}
@@ -297,8 +297,8 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
   .hero .lede{font-size:1.02rem}
   .hero-actions .btn{flex:1 1 150px}
   .hero-contact{flex-direction:column;gap:7px}
-  .hero-photo{margin-right:8px}
-  .hero-photo img.main{outline-offset:7px}
+  figure.hero-photo{margin-right:8px}
+  img.hero-photo{outline-offset:7px}
   .hero-caption{margin-top:20px}
   .avail{margin-left:0}
   .trust div{padding:18px 14px 18px 0}
@@ -342,7 +342,7 @@ footer .f-links{display:flex;gap:8px 24px;flex-wrap:wrap}
   .trust div{border-left:0!important;padding:16px 0!important}
   .trust div+div{border-top:1px solid var(--line)}
   .hero-actions .btn:first-child{flex-basis:100%}
-  .hero-photo img.main{aspect-ratio:1/1;object-position:center 24%}
+  img.hero-photo{aspect-ratio:1/1;object-position:center 24%}
   .brand .b-name{font-size:.93rem}
   .brand img{width:40px;height:40px}
 }
