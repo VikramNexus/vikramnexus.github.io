@@ -422,6 +422,9 @@ details summary:hover{color:var(--gold)}
   .btn:hover,.project:hover,.card:hover,.svc:hover{transform:none}
   .reveal-in{animation:none}
 }
+.cur-toggle{background:none;border:1px solid #3a362a;color:var(--on-black-muted);border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.cur-toggle:hover{color:var(--gold-bright);border-color:var(--gold-bright)}
+@media (max-width:640px){.cur-toggle{padding:6px 9px;font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -442,6 +445,7 @@ details summary:hover{color:var(--gold)}
     <button class="nav-mobile-only nav-cta" onclick="navTo('contact')">Start a project</button>
   </nav>
   <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav" onclick="toggleMenu()">&#9776;</button>
+  <button class="cur-toggle" id="cur-toggle" type="button" onclick="toggleCurrency()" aria-label="Switch currency between US dollars and Indian rupees" title="Switch currency">$ USD</button>
   <button class="kit-link" id="tab-kit" aria-selected="false" onclick="toggleKit()">Profile Kit</button>
   <button class="btn gold header-cta" style="min-height:44px;padding:9px 18px" onclick="navTo('contact')">Start a project</button>
 </div></header>
@@ -451,9 +455,9 @@ details summary:hover{color:var(--gold)}
   <div class="hero"><div class="wrap hero-in">
     <div>
       <p class="studio">VikramNexus Studio</p>
-      <p class="offer-pill"><span class="offer-dot" aria-hidden="true"></span>Launch offer for my first US clients — websites from <strong>$99</strong> · pay after you approve the design</p>
+      <p class="offer-pill"><span class="offer-dot" aria-hidden="true"></span><span data-text-usd="Launch offer for my first US clients" data-text-inr="Launch offer for my first clients in India">Launch offer for my first US clients</span> — websites from <strong data-price-usd="$99" data-price-inr="₹2,999">$99</strong> · pay after you approve the design</p>
       <h1>Websites and software, built properly — <em>by Vikram Kumar.</em></h1>
-      <p class="lede">I build <strong>business websites, online stores, custom web software and Android apps</strong> for clients in the US. Full-stack with React.js and Node.js, native Android in Kotlin. You approve the design before I build, you get an update every day, and you own everything at handover. <strong>Launch pricing for my first US clients: websites from $99 — pay after you approve the design.</strong></p>
+      <p class="lede">I build <strong>business websites, online stores, custom web software and Android apps</strong> <span data-text-usd="for clients in the US." data-text-inr="for clients in India and the US.">for clients in the US.</span> Full-stack with React.js and Node.js, native Android in Kotlin. You approve the design before I build, you get an update every day, and you own everything at handover. <strong><span data-text-usd="Launch pricing for my first US clients:" data-text-inr="Launch pricing for my first clients in India:">Launch pricing for my first US clients:</span> websites from <span data-price-usd="$99" data-price-inr="₹2,999">$99</span> — pay after you approve the design.</strong></p>
       <div class="hero-actions">
         <button class="btn gold" onclick="navTo('contact')">Start a project</button>
         <a class="btn wa" href="https://wa.me/916201844773?text=Hi%20Vikram%2C%20I%20need%20a%20website%20for%20my%20business.%20Can%20you%20send%20me%20a%20plan%20and%20price%3F" target="_blank" rel="noopener">Chat on WhatsApp</a>
@@ -496,7 +500,7 @@ details summary:hover{color:var(--gold)}
             <p>For restaurants, dentists, salons, contractors, clinics and local services. Mobile-first and fast, built so visitors call, book, or walk in — not just browse.</p>
             <ul><li>Click-to-call</li><li>Online booking</li><li>Google Maps &amp; hours</li><li>Reviews section</li><li>Basic SEO</li></ul>
           </div>
-          <div class="from"><small>From</small><b>$99</b></div>
+          <div class="from"><small>From</small><b data-price-usd="$99" data-price-inr="₹2,999">$99</b></div>
         </div>
         <div class="svc">
           <span class="no">02</span>
@@ -505,7 +509,7 @@ details summary:hover{color:var(--gold)}
             <p>A real storefront with product catalog, database and secure checkout — the same foundation as my Greeb Clothing build on GitHub.</p>
             <ul><li>Catalog &amp; cart</li><li>Payment checkout</li><li>Orders database</li><li>Works on any phone</li></ul>
           </div>
-          <div class="from"><small>From</small><b>$499</b></div>
+          <div class="from"><small>From</small><b data-price-usd="$499" data-price-inr="₹14,999">$499</b></div>
         </div>
         <div class="svc">
           <span class="no">03</span>
@@ -514,7 +518,7 @@ details summary:hover{color:var(--gold)}
             <p>Full-stack React.js + Node.js tools that replace spreadsheets and manual work: dashboards, booking systems, lead management, automation.</p>
             <ul><li>Dashboards</li><li>Logins &amp; roles</li><li>Databases</li><li>AI features</li></ul>
           </div>
-          <div class="from"><small>From</small><b>$499</b></div>
+          <div class="from"><small>From</small><b data-price-usd="$499" data-price-inr="₹14,999">$499</b></div>
         </div>
         <div class="svc">
           <span class="no">04</span>
@@ -523,7 +527,7 @@ details summary:hover{color:var(--gold)}
             <p>Native Android apps from first version to Play Store-ready. NexKey AI, my own keyboard app, is proof I can ship a complete product end to end.</p>
             <ul><li>Kotlin</li><li>Jetpack Compose</li><li>Material 3 UI</li><li>Real-device testing</li></ul>
           </div>
-          <div class="from"><small>From</small><b>$499</b></div>
+          <div class="from"><small>From</small><b data-price-usd="$499" data-price-inr="₹14,999">$499</b></div>
         </div>
       </div>
     </section>
@@ -659,7 +663,7 @@ details summary:hover{color:var(--gold)}
           <p class="studio-name">VikramNexus Studio</p>
           <p class="studio-tag">Websites · Software · Android apps — built by one developer, start to finish.</p>
           <div class="studio-stats">
-            <div><b>$<span data-count="99">99</span></b><span>Websites from</span></div>
+            <div><b id="stat-price">$<span data-count="99">99</span></b><span>Websites from</span></div>
             <div><b><span data-count="7">7</span> days</b><span>Typical launch</span></div>
             <div><b><span data-count="2">2</span></b><span>Real products shipped</span></div>
             <div><b><span data-count="100">100</span>%</b><span>You own everything</span></div>
@@ -668,7 +672,7 @@ details summary:hover{color:var(--gold)}
         </div>
         <div>
           <p>I’m <strong>Vikram Kumar</strong>, the developer behind <strong>VikramNexus Studio</strong>. When you hire the studio, you work directly with me — no account managers, no hand-offs, no “the team will get back to you.”</p>
-          <p>I’m based in India and build for <strong>US small businesses and founders</strong> who need a website or app that brings in customers, at a price that makes sense. Communication is in clear, simple English, with a short written update every day while your project is in build.</p>
+          <p>I’m based in India and build for <strong><span data-text-usd="US small businesses and founders" data-text-inr="small businesses and founders in India and the US">US small businesses and founders</span></strong> who need a website or app that brings in customers, at a price that makes sense. Communication is in clear, simple English, with a short written update every day while your project is in build.</p>
           <p>My proof is on GitHub: a public e-commerce build with database and payments, and a complete Android keyboard app with AI translation that I designed and shipped end to end.</p>
           <div class="facts">
             <div><span>Studio</span><b>VikramNexus Studio</b></div>
@@ -703,29 +707,29 @@ details summary:hover{color:var(--gold)}
       <div class="sec-head">
         <span class="label">06 · Pricing</span>
         <h2>Simple starting packages</h2>
-        <p><strong>Launch pricing — first clients:</strong> I'm building my US client base, so websites start at <strong>$99</strong> right now. Fixed prices, agreed before we start, and you pay after you approve the design. Your final quote depends on exactly what you need — the estimator below gives you a ballpark instantly.</p>
+        <p><strong>Launch pricing — first clients:</strong> <span data-text-usd="I'm building my US client base, so websites start at" data-text-inr="I'm building my client base in India, so websites start at">I'm building my US client base, so websites start at</span> <strong data-price-usd="$99" data-price-inr="₹2,999">$99</strong> right now. Fixed prices, agreed before we start, and you pay after you approve the design. Your final quote depends on exactly what you need — the estimator below gives you a ballpark instantly.</p>
       </div>
       <div class="cards">
         <article class="card">
           <span class="plan-name">Launch Website</span>
-          <div class="price">$99<small>+</small></div>
+          <div class="price"><span data-price-usd="$99" data-price-inr="₹2,999">$99</span><small>+</small></div>
           <div class="per">One-time · typically 5–7 days</div>
           <ul><li>Up to 5 pages, mobile-first</li><li>Click-to-call + contact form</li><li>Maps, hours &amp; reviews section</li><li>Basic SEO setup</li><li>2 revision rounds</li></ul>
-          <button class="btn" onclick="pickPackage('Launch Website ($99+)')">Choose Launch</button>
+          <button class="btn" onclick="pickPackage('Launch Website','launch')">Choose Launch</button>
         </article>
         <article class="card hot">
           <span class="plan-name">Business Website · Most popular</span>
-          <div class="price">$249<small>+</small></div>
+          <div class="price"><span data-price-usd="$249" data-price-inr="₹7,999">$249</span><small>+</small></div>
           <div class="per">One-time · typically 1–2 weeks</div>
           <ul><li>Everything in Launch</li><li>Online booking or quote system</li><li>Photo gallery &amp; service pages</li><li>Copy help for your pages</li><li>3 revision rounds</li></ul>
-          <button class="btn gold" onclick="pickPackage('Business Website ($249+)')">Choose Business</button>
+          <button class="btn gold" onclick="pickPackage('Business Website','business')">Choose Business</button>
         </article>
         <article class="card">
           <span class="plan-name">Software / Android App</span>
-          <div class="price">$499<small>+</small></div>
+          <div class="price"><span data-price-usd="$499" data-price-inr="₹14,999">$499</span><small>+</small></div>
           <div class="per">Fixed quote after a free plan</div>
           <ul><li>Custom web tool or Android app</li><li>Design + build + testing</li><li>AI / automation features</li><li>Full source code handover</li><li>Launch support included</li></ul>
-          <button class="btn" onclick="pickPackage('Software / Android App ($499+)')">Choose Custom</button>
+          <button class="btn" onclick="pickPackage('Software / Android App','software')">Choose Custom</button>
         </article>
       </div>
       <p class="price-note">You approve the design before build work starts and pay after approval — no payment until you've seen and approved the design. You own the domain, files and source code 100% at launch. Payments can run through Upwork escrow if you prefer that protection.</p>
@@ -736,19 +740,19 @@ details summary:hover{color:var(--gold)}
           <p class="sub">Pick what you need. No email required — the final fixed quote is free after a short chat.</p>
           <span class="est-label">1 · Project type</span>
           <div class="est-types">
-            <button class="est-type" aria-pressed="false" data-base="99" data-days="3–5 days" data-name="Landing page" onclick="pickType(this)">Landing page<small>One page that converts</small></button>
-            <button class="est-type" aria-pressed="true" data-base="99" data-days="5–7 days" data-name="Business website" onclick="pickType(this)">Business website<small>Up to 5–8 pages</small></button>
-            <button class="est-type" aria-pressed="false" data-base="499" data-days="1–2 weeks" data-name="Online store" onclick="pickType(this)">Online store<small>Catalog + checkout</small></button>
-            <button class="est-type" aria-pressed="false" data-base="499" data-days="2–4 weeks" data-name="Custom software / Android app" onclick="pickType(this)">Software / Android app<small>Custom build</small></button>
+            <button class="est-type" aria-pressed="false" data-base="99" data-base-inr="2999" data-days="3–5 days" data-name="Landing page" onclick="pickType(this)">Landing page<small>One page that converts</small></button>
+            <button class="est-type" aria-pressed="true" data-base="99" data-base-inr="2999" data-days="5–7 days" data-name="Business website" onclick="pickType(this)">Business website<small>Up to 5–8 pages</small></button>
+            <button class="est-type" aria-pressed="false" data-base="499" data-base-inr="14999" data-days="1–2 weeks" data-name="Online store" onclick="pickType(this)">Online store<small>Catalog + checkout</small></button>
+            <button class="est-type" aria-pressed="false" data-base="499" data-base-inr="14999" data-days="2–4 weeks" data-name="Custom software / Android app" onclick="pickType(this)">Software / Android app<small>Custom build</small></button>
           </div>
           <span class="est-label">2 · Add features</span>
           <div class="est-feats">
-            <button class="est-feat" aria-pressed="false" data-cost="50" data-name="online booking" onclick="toggleFeat(this)">Online booking +$50</button>
-            <button class="est-feat" aria-pressed="false" data-cost="75" data-name="payment integration" onclick="toggleFeat(this)">Payments +$75</button>
-            <button class="est-feat" aria-pressed="false" data-cost="150" data-name="dashboard and logins" onclick="toggleFeat(this)">Dashboard &amp; logins +$150</button>
-            <button class="est-feat" aria-pressed="false" data-cost="100" data-name="AI features" onclick="toggleFeat(this)">AI features +$100</button>
-            <button class="est-feat" aria-pressed="false" data-cost="50" data-name="copywriting help" onclick="toggleFeat(this)">Copywriting help +$50</button>
-            <button class="est-feat" aria-pressed="false" data-cost="50" data-name="extra pages" onclick="toggleFeat(this)">Extra pages +$50</button>
+            <button class="est-feat" aria-pressed="false" data-cost="50" data-cost-inr="1499" data-name="online booking" onclick="toggleFeat(this)"><span data-text-usd="Online booking +$50" data-text-inr="Online booking +₹1,499">Online booking +$50</span></button>
+            <button class="est-feat" aria-pressed="false" data-cost="75" data-cost-inr="1999" data-name="payment integration" onclick="toggleFeat(this)"><span data-text-usd="Payments +$75" data-text-inr="Payments +₹1,999">Payments +$75</span></button>
+            <button class="est-feat" aria-pressed="false" data-cost="150" data-cost-inr="3999" data-name="dashboard and logins" onclick="toggleFeat(this)"><span data-text-usd="Dashboard &amp; logins +$150" data-text-inr="Dashboard &amp; logins +₹3,999">Dashboard &amp; logins +$150</span></button>
+            <button class="est-feat" aria-pressed="false" data-cost="100" data-cost-inr="2999" data-name="AI features" onclick="toggleFeat(this)"><span data-text-usd="AI features +$100" data-text-inr="AI features +₹2,999">AI features +$100</span></button>
+            <button class="est-feat" aria-pressed="false" data-cost="50" data-cost-inr="1499" data-name="copywriting help" onclick="toggleFeat(this)"><span data-text-usd="Copywriting help +$50" data-text-inr="Copywriting help +₹1,499">Copywriting help +$50</span></button>
+            <button class="est-feat" aria-pressed="false" data-cost="50" data-cost-inr="1499" data-name="extra pages" onclick="toggleFeat(this)"><span data-text-usd="Extra pages +$50" data-text-inr="Extra pages +₹1,499">Extra pages +$50</span></button>
           </div>
         </div>
         <div class="est-out">
@@ -933,7 +937,7 @@ Worth a quick look? — Vikram · vikramnexus.studio@gmail.com · WhatsApp +91 6
 
 <div class="mobile-cta" role="navigation" aria-label="Quick contact">
   <a class="btn wa" href="https://wa.me/916201844773?text=Hi%20Vikram%2C%20I%20need%20a%20website%20for%20my%20business.%20Can%20you%20send%20me%20a%20plan%20and%20price%3F" target="_blank" rel="noopener">WhatsApp me</a>
-  <button class="btn gold" onclick="navTo('contact')">Start — from $99</button>
+  <button class="btn gold" onclick="navTo('contact')">Start — from <span data-price-usd="$99" data-price-inr="₹2,999">$99</span></button>
 </div>
 <div class="toast" id="toast" role="status">Copied</div>
 
@@ -975,24 +979,67 @@ function copyText(t){
   function fallback(){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch(e){} ta.remove(); done(); }
 }
 
+/* currency: India sees INR, everyone else USD; manual toggle wins */
+var currency='USD';
+var PACKAGES={launch:{usd:'$99+',inr:'₹2,999+'},business:{usd:'$249+',inr:'₹7,999+'},software:{usd:'$499+',inr:'₹14,999+'}};
+var BUDGETS={USD:['$99 – $250','$250 – $500','$500+','Not sure yet — need advice'],INR:['₹2,999 – ₹7,999','₹7,999 – ₹15,000','₹15,000+','Not sure yet — need advice']};
+function applyCurrency(cur,remember){
+  currency=(cur==='INR')?'INR':'USD';
+  var key=currency.toLowerCase();
+  document.querySelectorAll('[data-price-usd]').forEach(function(el){ el.textContent=el.getAttribute('data-price-'+key); });
+  document.querySelectorAll('[data-text-usd]').forEach(function(el){ el.textContent=el.getAttribute('data-text-'+key); });
+  var stat=document.getElementById('stat-price');
+  if(stat) stat.innerHTML = currency==='INR' ? '₹2,999' : '$<span data-count="99">99</span>';
+  var tgl=document.getElementById('cur-toggle');
+  if(tgl) tgl.textContent = currency==='INR' ? '₹ INR' : '$ USD';
+  var sel=document.getElementById('q-budget');
+  if(sel){ var idx=sel.selectedIndex; sel.innerHTML=''; BUDGETS[currency].forEach(function(o){ var op=document.createElement('option'); op.textContent=o; sel.appendChild(op); }); sel.selectedIndex=Math.min(idx,BUDGETS[currency].length-1); }
+  var active=document.querySelector('.est-type[aria-pressed="true"]');
+  if(active) estType.base=+active.getAttribute(currency==='INR'?'data-base-inr':'data-base');
+  var hadEstimate=!!estimateLine;
+  calcEstimate(); if(!hadEstimate) estimateLine='';
+  buildMsg();
+  if(remember){ try{ localStorage.setItem('vn-currency',currency); }catch(e){} }
+}
+function toggleCurrency(){ applyCurrency(currency==='INR'?'USD':'INR',true); }
+function detectCurrency(){
+  var param=null;
+  try{ param=new URLSearchParams(location.search).get('currency'); }catch(e){}
+  if(param){ applyCurrency(param.toUpperCase()==='INR'?'INR':'USD',false); return; }
+  var saved=null;
+  try{ saved=localStorage.getItem('vn-currency'); }catch(e){}
+  if(saved==='INR'||saved==='USD'){ applyCurrency(saved,false); return; }
+  function fallback(){ applyCurrency('USD',false); }
+  function check(url,field){
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=ctrl?setTimeout(function(){ctrl.abort();},3500):null;
+    return fetch(url,ctrl?{signal:ctrl.signal}:{}).then(function(r){ if(timer)clearTimeout(timer); if(!r.ok)throw 0; return r.json(); })
+      .then(function(d){ return (d&&(d[field]||d.country_code))||null; });
+  }
+  check('https://ipapi.co/json/','country_code')
+    .catch(function(){ return check('https://api.country.is/','country'); })
+    .then(function(code){ applyCurrency(code==='IN'?'INR':'USD',false); })
+    .catch(fallback);
+}
+
 /* estimator */
 var estType={base:99,days:'5–7 days',name:'Business website'}, estimateLine='';
 function pickType(btn){
   document.querySelectorAll('.est-type').forEach(function(b){ b.setAttribute('aria-pressed', b===btn); });
-  estType={base:+btn.getAttribute('data-base'), days:btn.getAttribute('data-days'), name:btn.getAttribute('data-name')};
+  estType={base:+btn.getAttribute(currency==='INR'?'data-base-inr':'data-base'), days:btn.getAttribute('data-days'), name:btn.getAttribute('data-name')};
   calcEstimate();
 }
 function toggleFeat(btn){
   btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed')!=='true');
   calcEstimate();
 }
-function money(n){ return '$'+n.toLocaleString('en-US'); }
+function money(n){ return currency==='INR' ? '₹'+n.toLocaleString('en-IN') : '$'+n.toLocaleString('en-US'); }
 function calcEstimate(){
   var total=estType.base, feats=[];
   document.querySelectorAll('.est-feat[aria-pressed="true"]').forEach(function(b){
-    total+=+b.getAttribute('data-cost'); feats.push(b.getAttribute('data-name'));
+    total+=+b.getAttribute(currency==='INR'?'data-cost-inr':'data-cost'); feats.push(b.getAttribute('data-name'));
   });
-  var low=total, high=Math.round(total*1.25/10)*10;
+  var low=total, high=currency==='INR'?Math.round(total*1.25/500)*500:Math.round(total*1.25/10)*10;
   document.getElementById('est-price').textContent=money(low)+' – '+money(high);
   document.getElementById('est-time').textContent='Typical timeline: '+estType.days+(feats.length?' · includes '+feats.join(', '):'');
   estimateLine='Estimator: '+estType.name+(feats.length?' + '+feats.join(', '):'')+' → '+money(low)+'–'+money(high)+', '+estType.days+'.';
@@ -1003,8 +1050,8 @@ function useEstimate(){
   document.getElementById('q-type').value=map[estType.name]||'A website for my business';
   buildMsg(); navTo('contact');
 }
-function pickPackage(name){
-  estimateLine='Package: '+name+'.';
+function pickPackage(name,key){
+  estimateLine='Package: '+name+' ('+(PACKAGES[key]?PACKAGES[key][currency.toLowerCase()]:'')+').';
   document.getElementById('q-type').value = name.indexOf('Software')>-1 ? 'Custom software / a web tool' : 'A website for my business';
   buildMsg(); navTo('contact');
 }
@@ -1030,7 +1077,7 @@ function buildMsg(){
   document.getElementById(id).addEventListener('input',buildMsg);
   document.getElementById(id).addEventListener('change',buildMsg);
 });
-calcEstimate(); estimateLine=''; buildMsg();
+calcEstimate(); estimateLine=''; buildMsg(); detectCurrency();
 
 /* premium motion: reveal + counters + header (all content visible without JS) */
 (function(){
